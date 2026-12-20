@@ -5,7 +5,8 @@ main-content planner, JSON formatter, and invisible-Unicode sanitizer.
 
 `toshi-web-extract` converts untrusted web responses into clean, bounded text
 ready for LLM and agent consumption using minimal pure-Rust dependencies
-(`html5gum`, `serde_json`, `url`).
+(`html5gum`, `serde_json`, `toshi-text-sanitize`, `url`, plus optional
+`encoding_rs` behind the `decode` feature).
 
 ## Features
 
@@ -29,10 +30,16 @@ ready for LLM and agent consumption using minimal pure-Rust dependencies
 - **Alternate link discovery**: Extracts `<link rel="llms-txt">` and
   `<link rel="alternate" type="text/markdown">` entries into `DiscoveredLink`
   without ever auto-fetching them.
-- **Invisible-Unicode & control-character sanitization**: Strips Unicode Tag
-  block codepoints, bidi overrides/isolates, zero-width formatters, variation
-  selectors, and disallowed C0/C1 control characters (`sanitize_untrusted_text`,
+- **Invisible-Unicode & control-character sanitization**: Delegates to
+  `toshi-text-sanitize` to strip Unicode Tag block codepoints, bidi
+  overrides/isolates, zero-width formatters, variation selectors, and
+  disallowed C0/C1 control characters (`sanitize_untrusted_text`,
   `sanitize_header_value`), reporting `Sanitized::stripped` counts.
+- **Optional charset decoding & binary guard (`decode` feature)**: Enables
+  `toshi_web_extract::decode` (`encoding_rs`) for BOM sniffing, HTTP
+  `Content-Type` charset parsing, HTML `<meta charset>` / `http-equiv`
+  prescanning, binary MIME / magic-byte detection, and inline raster image
+  classification.
 
 ## Usage
 

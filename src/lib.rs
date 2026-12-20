@@ -21,6 +21,8 @@
 
 #![forbid(unsafe_code)]
 
+#[cfg(feature = "decode")]
+pub mod decode;
 mod dom;
 mod markdown;
 mod readability;
@@ -28,7 +30,7 @@ mod sanitize;
 
 use url::Url;
 
-pub use sanitize::{Sanitized, sanitize_header_value, sanitize_untrusted_text};
+pub use sanitize::{Sanitized, is_invisible_format_char, sanitize_header_value, sanitize_untrusted_text};
 
 /// Default HTML input cap before tokenization (2 MiB) to defend against parser DoS.
 pub const MAX_HTML_INPUT_BYTES: usize = 2 * 1024 * 1024;

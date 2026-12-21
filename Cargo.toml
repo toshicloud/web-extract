@@ -20,7 +20,7 @@ decode = ["dep:encoding_rs"]
 encoding_rs = { version = "0.8", optional = true }
 html5gum = "0.9"
 serde_json = "1"
-toshi-text-sanitize = { git = "https://github.com/toshicloud/term", rev = "13ad5169c321cf1a7c6ebfea6e34f46ae502c94e" }
+toshi-text-sanitize = "0.1.0"
 url = "2"
 
 [lints.clippy]
